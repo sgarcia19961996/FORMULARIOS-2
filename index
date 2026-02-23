@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Del Monte Fresh - Fin de Jornada</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dm-green: #006B3F;
+    --dm-green-dark: #004D2C;
+    --dm-green-light: #008C52;
+    --dm-yellow: #FFD100;
+    --dm-yellow-soft: #FFF3B0;
+    --dm-yellow-hover: #E6BC00;
+    --dm-red: #D32F2F;
+    --dm-bg: #F5F7F2;
+    --dm-white: #FFFFFF;
+    --dm-gray-100: #F0F2ED;
+    --dm-gray-200: #E0E4DA;
+    --dm-gray-400: #9CA38E;
+    --dm-gray-600: #5A6150;
+    --dm-gray-800: #2D3228;
+    --dm-shadow: 0 2px 12px rgba(0,107,63,0.08);
+    --dm-shadow-lg: 0 8px 32px rgba(0,107,63,0.12);
+    --dm-radius: 12px;
+    --dm-radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--dm-bg);
+    color: var(--dm-gray-800);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, var(--dm-green) 0%, var(--dm-green-dark) 100%);
+    padding: 24px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: var(--dm-yellow);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    background: var(--dm-yellow);
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--dm-yellow);
+    color: var(--dm-green-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dm-white);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    position: relative;
+  }
+  .header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  /* === PROGRESS BAR === */
+  .progress-container {
+    background: var(--dm-white);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--dm-gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--dm-gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--dm-green), var(--dm-green-light));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .progress-text {
+    font-size: 12px;
+    color: var(--dm-gray-400);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* === FORM === */
+  .form-container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px 16px 100px;
+  }
+
+  .field-group {
+    background: var(--dm-white);
+    border-radius: var(--dm-radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--dm-shadow);
+    border: 1px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    animation: fadeInUp 0.4s ease both;
+  }
+  .field-group:focus-within {
+    border-color: var(--dm-green);
+    box-shadow: var(--dm-shadow-lg), 0 0 0 3px rgba(0,107,63,0.08);
+  }
+  .field-group.has-error {
+    border-color: var(--dm-red);
+    box-shadow: var(--dm-shadow), 0 0 0 3px rgba(211,47,47,0.08);
+  }
+  .field-group.conditional {
+    display: none;
+    animation: none;
+  }
+  .field-group.conditional.visible {
+    display: block;
+    animation: fadeInUp 0.35s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .field-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    background: var(--dm-green);
+    color: var(--dm-white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 4px;
+  }
+  .field-label-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dm-gray-800);
+    line-height: 1.4;
+  }
+  .required-star {
+    color: var(--dm-red);
+    margin-left: 3px;
+    font-weight: 700;
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--dm-gray-400);
+    margin: 4px 0 12px 36px;
+    line-height: 1.5;
+  }
+
+  .field-error {
+    font-size: 12px;
+    color: var(--dm-red);
+    margin-top: 6px;
+    margin-left: 36px;
+    display: none;
+    font-weight: 500;
+  }
+  .has-error .field-error { display: block; }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    border: 2px solid var(--dm-gray-200);
+    border-radius: var(--dm-radius-sm);
+    background: var(--dm-gray-100);
+    color: var(--dm-gray-800);
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    margin-left: 0;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--dm-green);
+    background: var(--dm-white);
+  }
+  .has-error input, .has-error select, .has-error textarea {
+    border-color: var(--dm-red);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A6150' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  .input-wrapper {
+    margin-left: 36px;
+  }
+
+  /* Radio buttons */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 36px;
+  }
+  .radio-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border: 2px solid var(--dm-gray-200);
+    border-radius: var(--dm-radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--dm-gray-100);
+  }
+  .radio-option:hover {
+    border-color: var(--dm-green-light);
+    background: var(--dm-white);
+  }
+  .radio-option.selected {
+    border-color: var(--dm-green);
+    background: rgba(0,107,63,0.04);
+  }
+  .radio-option input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px; height: 20px;
+    border: 2px solid var(--dm-gray-400);
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .radio-option input[type="radio"]:checked {
+    border-color: var(--dm-green);
+    background: var(--dm-green);
+  }
+  .radio-option input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    background: var(--dm-white);
+    border-radius: 50%;
+  }
+  .radio-label {
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* === PHOTO UPLOAD === */
+  .photo-section {
+    margin-left: 36px;
+  }
+  .photo-upload-area {
+    border: 2px dashed var(--dm-gray-200);
+    border-radius: var(--dm-radius-sm);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--dm-gray-100);
+  }
+  .photo-upload-area:hover, .photo-upload-area.dragover {
+    border-color: var(--dm-green);
+    background: rgba(0,107,63,0.03);
+  }
+  .photo-upload-area svg {
+    width: 40px; height: 40px;
+    stroke: var(--dm-green);
+    margin-bottom: 8px;
+  }
+  .photo-upload-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dm-green);
+  }
+  .photo-upload-hint {
+    font-size: 12px;
+    color: var(--dm-gray-400);
+    margin-top: 4px;
+  }
+  .photo-previews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .photo-preview {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--dm-radius-sm);
+    overflow: hidden;
+    background: var(--dm-gray-200);
+  }
+  .photo-preview img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .photo-remove {
+    position: absolute;
+    top: 4px; right: 4px;
+    width: 24px; height: 24px;
+    background: rgba(211,47,47,0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  /* === SUBMIT === */
+  .submit-container {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--dm-white);
+    padding: 16px 20px;
+    border-top: 1px solid var(--dm-gray-200);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+    z-index: 100;
+  }
+  .submit-btn {
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--dm-yellow) 0%, var(--dm-yellow-hover) 100%);
+    color: var(--dm-green-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    border-radius: var(--dm-radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(255,209,0,0.3);
+  }
+  .submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(255,209,0,0.4);
+  }
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .submit-btn.loading {
+    pointer-events: none;
+    position: relative;
+    color: transparent;
+  }
+  .submit-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px; height: 24px;
+    border: 3px solid var(--dm-green-dark);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* === SUCCESS OVERLAY === */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,77,44,0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+  .success-overlay.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: var(--dm-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  }
+  @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+  .success-icon svg {
+    width: 40px; height: 40px;
+    stroke: var(--dm-green-dark);
+    stroke-width: 3;
+  }
+  .success-overlay h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dm-white);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .success-overlay p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+  }
+  .success-btn {
+    margin-top: 32px;
+    padding: 14px 40px;
+    background: var(--dm-yellow);
+    color: var(--dm-green-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--dm-radius);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* === RESPONSIVE === */
+  @media (min-width: 600px) {
+    .form-container { padding: 32px 24px 120px; }
+    .header { padding: 32px 24px 36px; }
+    .header h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Del Monte Fresh</div>
+  <h1>Formulario Fin de Jornada</h1>
+  <p>Rellenar ambos días al finalizar la jornada.<br>Responder ÚNICAMENTE datos relativos al día de hoy.</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-container">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-text" id="progressText">0 de 13 campos completados</div>
+</div>
+
+<!-- FORM -->
+<form id="delmonteForm" novalidate>
+<div class="form-container">
+
+  <!-- 1. CENTRO -->
+  <div class="field-group" data-field="centro">
+    <div class="field-label">
+      <span class="field-number">1</span>
+      <span class="field-label-text">Centro <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Selecciona el centro de trabajo</div>
+    <div class="input-wrapper">
+      <select name="centro" id="centro" required>
+        <option value="">Selecciona la respuesta</option>
+        <option value="CARREFOUR ALCOBENDAS">CARREFOUR ALCOBENDAS</option>
+        <option value="CARREFOUR HORTALEZA">CARREFOUR HORTALEZA</option>
+        <option value="CARREFOUR MAJADAHONDA">CARREFOUR MAJADAHONDA</option>
+        <option value="CARREFOUR PALMA">CARREFOUR PALMA</option>
+        <option value="CARREFOUR COLL D'EN RABASSA">CARREFOUR COLL D'EN RABASSA</option>
+        <option value="CARREFOUR SAN SEBASTIÁN DE LOS REYES">CARREFOUR SAN SEBASTIÁN DE LOS REYES</option>
+        <option value="CARREFOUR LAS ROSAS">CARREFOUR LAS ROSAS</option>
+        <option value="CARREFOUR VALLADOLID">CARREFOUR VALLADOLID</option>
+        <option value="CARREFOUR CAMPANAR">CARREFOUR CAMPANAR</option>
+        <option value="CARREFOUR ALFAFAR">CARREFOUR ALFAFAR</option>
+        <option value="CARREFOUR ACTUR">CARREFOUR ACTUR</option>
+        <option value="CARREFOUR ALUCHE">CARREFOUR ALUCHE</option>
+        <option value="CARREFOUR LOS ÁNGELES">CARREFOUR LOS ÁNGELES</option>
+        <option value="CARREFOUR SANT JOAN D'ALACANT">CARREFOUR SANT JOAN D'ALACANT</option>
+        <option value="CARREFOUR COLLADO VILLALBA">CARREFOUR COLLADO VILLALBA</option>
+        <option value="CARREFOUR ALBACETE">CARREFOUR ALBACETE</option>
+        <option value="CARREFOUR CASTELLÓN DE LA PLANA">CARREFOUR CASTELLÓN DE LA PLANA</option>
+        <option value="CARREFOUR MANRESA">CARREFOUR MANRESA</option>
+        <option value="CARREFOUR FINESTRAT">CARREFOUR FINESTRAT</option>
+        <option value="CARREFOUR CIUDAD DE LA IMAGEN">CARREFOUR CIUDAD DE LA IMAGEN</option>
+        <option value="CARREFOUR PINAR">CARREFOUR PINAR</option>
+        <option value="CARREFOUR SALAMANCA">CARREFOUR SALAMANCA</option>
+        <option value="CARREFOUR AUGUSTA">CARREFOUR AUGUSTA</option>
+        <option value="CARREFOUR OURENSE">CARREFOUR OURENSE</option>
+        <option value="CARREFOUR BURGOS">CARREFOUR BURGOS</option>
+      </select>
+    </div>
+    <div class="field-error">Selecciona un centro</div>
+  </div>
+
+  <!-- 2. KILOMETRAJE -->
+  <div class="field-group" data-field="kilometraje">
+    <div class="field-label">
+      <span class="field-number">2</span>
+      <span class="field-label-text">Kilometraje <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Indica el número total de Kilómetros realizados hoy. 2 trayectos. Suma ida + vuelta</div>
+    <div class="input-wrapper">
+      <input type="number" name="kilometraje" id="kilometraje" placeholder="Ej: 45" inputmode="decimal" required>
+    </div>
+    <div class="field-error">Introduce un número válido</div>
+  </div>
+
+  <!-- 3. FECHA -->
+  <div class="field-group" data-field="fecha">
+    <div class="field-label">
+      <span class="field-number">3</span>
+      <span class="field-label-text">Fecha <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Especifique la fecha de hoy</div>
+    <div class="input-wrapper">
+      <input type="date" name="fecha" id="fecha" required>
+    </div>
+    <div class="field-error">Selecciona una fecha</div>
+  </div>
+
+  <!-- 4. NOMBRE -->
+  <div class="field-group" data-field="nombre">
+    <div class="field-label">
+      <span class="field-number">4</span>
+      <span class="field-label-text">Nombre completo <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Indica tu nombre completo. Nombre + apellidos</div>
+    <div class="input-wrapper">
+      <input type="text" name="nombre" id="nombre" placeholder="Nombre y apellidos" required>
+    </div>
+    <div class="field-error">Introduce tu nombre completo</div>
+  </div>
+
+  <!-- 5. UNIDADES DEGUSTADAS -->
+  <div class="field-group" data-field="unidades_degustadas">
+    <div class="field-label">
+      <span class="field-number">5</span>
+      <span class="field-label-text">Nº de unidades degustadas (piezas enteras) <span class="required-star">*</span></span>
+    </div>
+    <div class="input-wrapper">
+      <input type="number" name="unidades_degustadas" id="unidades_degustadas" placeholder="Ej: 12" inputmode="numeric" required>
+    </div>
+    <div class="field-error">Introduce un número válido</div>
+  </div>
+
+  <!-- 6. KG VENDIDOS -->
+  <div class="field-group" data-field="kg_vendidos">
+    <div class="field-label">
+      <span class="field-number">6</span>
+      <span class="field-label-text">Nº de KG vendidos <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">IMPORTANTE: separar decimales con un punto. Ejemplo: 34.22 KG</div>
+    <div class="input-wrapper">
+      <input type="number" name="kg_vendidos" id="kg_vendidos" placeholder="Ej: 34.22" step="0.01" inputmode="decimal" required>
+    </div>
+    <div class="field-error">Introduce un número válido (usa punto para decimales)</div>
+  </div>
+
+  <!-- 7. COMENTARIOS CLIENTES -->
+  <div class="field-group" data-field="comentarios_clientes">
+    <div class="field-label">
+      <span class="field-number">7</span>
+      <span class="field-label-text">Comentarios de los clientes tras degustar el producto <span class="required-star">*</span></span>
+    </div>
+    <div class="input-wrapper">
+      <textarea name="comentarios_clientes" id="comentarios_clientes" placeholder="Escribe los comentarios de los clientes..." required></textarea>
+    </div>
+    <div class="field-error">Introduce los comentarios</div>
+  </div>
+
+  <!-- 8. MATERIAL -->
+  <div class="field-group" data-field="material">
+    <div class="field-label">
+      <span class="field-number">8</span>
+      <span class="field-label-text">¿Cómo queda el material al finalizar la jornada? <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">En el primer día de acción, indicar cómo queda para el día siguiente. En el último día, indicar cómo queda para su recogida.</div>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="material" value="Queda guardado en el centro" required>
+        <span class="radio-label">Queda guardado en el centro</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="material" value="Me lo llevo a casa">
+        <span class="radio-label">Me lo llevo a casa</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="material" value="Otras">
+        <span class="radio-label">Otras</span>
+      </label>
+    </div>
+    <div class="field-error">Selecciona una opción</div>
+  </div>
+
+  <!-- 9. MATERIAL EN CENTRO (condicional: material = guardado) -->
+  <div class="field-group conditional" data-field="material_centro" id="field_material_centro">
+    <div class="field-label">
+      <span class="field-number">9</span>
+      <span class="field-label-text">Indica dónde y cómo queda el material en centro, y nombre del responsable <span class="required-star">*</span></span>
+    </div>
+    <div class="input-wrapper">
+      <textarea name="material_centro" id="material_centro" placeholder="Ubicación, estado del material y responsable..."></textarea>
+    </div>
+    <div class="field-error">Completa este campo</div>
+  </div>
+
+  <!-- 10. DIRECCION RECOGIDA (condicional: material = me lo llevo) -->
+  <div class="field-group conditional" data-field="direccion_recogida" id="field_direccion_recogida">
+    <div class="field-label">
+      <span class="field-number">10</span>
+      <span class="field-label-text">Indica la dirección donde quieres que sea recogido el material <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Dirección completa incluido CP</div>
+    <div class="input-wrapper">
+      <input type="text" name="direccion_recogida" id="direccion_recogida" placeholder="Calle, número, CP, ciudad...">
+    </div>
+    <div class="field-error">Introduce la dirección completa</div>
+  </div>
+
+  <!-- 11. GASTOS -->
+  <div class="field-group" data-field="gastos">
+    <div class="field-label">
+      <span class="field-number">11</span>
+      <span class="field-label-text">¿Has tenido gastos? <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Marca SÍ en caso de haber comprado palillos, servilletas, bandejas, etc. Recuerda mandar foto del ticket por el grupo de trabajo.</div>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="gastos" value="SÍ" required>
+        <span class="radio-label">SÍ</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="gastos" value="NO">
+        <span class="radio-label">NO</span>
+      </label>
+    </div>
+    <div class="field-error">Selecciona una opción</div>
+  </div>
+
+  <!-- 12. IMPORTE GASTOS (condicional: gastos = SI) -->
+  <div class="field-group conditional" data-field="importe_gastos" id="field_importe_gastos">
+    <div class="field-label">
+      <span class="field-number">12</span>
+      <span class="field-label-text">Indica la suma del importe total de los gastos en € <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">SÓLO LO DE LA JORNADA DE HOY. Separa los decimales con un punto. Ejemplo: 1.28€</div>
+    <div class="input-wrapper">
+      <input type="number" name="importe_gastos" id="importe_gastos" placeholder="Ej: 5.50" step="0.01" inputmode="decimal">
+    </div>
+    <div class="field-error">Introduce un importe válido</div>
+  </div>
+
+  <!-- 13. INCIDENCIAS -->
+  <div class="field-group" data-field="incidencias">
+    <div class="field-label">
+      <span class="field-number">13</span>
+      <span class="field-label-text">Incidencias / Comentarios</span>
+    </div>
+    <div class="field-hint">En esta casilla podéis indicar lo que consideréis conveniente respecto a la jornada de hoy.</div>
+    <div class="input-wrapper">
+      <textarea name="incidencias" id="incidencias" placeholder="Escribe aquí si tienes algo que comentar (opcional)"></textarea>
+    </div>
+  </div>
+
+  <!-- 14. FOTOS -->
+  <div class="field-group" data-field="fotos">
+    <div class="field-label">
+      <span class="field-number">📷</span>
+      <span class="field-label-text">Fotos de la jornada <span class="required-star">*</span></span>
+    </div>
+    <div class="field-hint">Saca fotos del punto de degustación, producto, etc. (máx. 5 fotos)</div>
+    <div class="photo-section">
+      <div class="photo-upload-area" id="photoUploadArea">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <div class="photo-upload-text">Toca para sacar foto o elegir imagen</div>
+        <div class="photo-upload-hint">Máximo 5 fotos · JPG, PNG</div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" multiple style="display:none">
+      <div class="photo-previews" id="photoPreviews"></div>
+    </div>
+    <div class="field-error">Añade al menos una foto</div>
+  </div>
+
+</div>
+</form>
+
+<!-- SUBMIT BUTTON -->
+<div class="submit-container">
+  <button type="button" class="submit-btn" id="submitBtn" onclick="submitForm()">
+    Enviar formulario
+  </button>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <h2>¡Enviado correctamente!</h2>
+  <p>Los datos se han guardado en SharePoint</p>
+  <button class="success-btn" onclick="resetForm()">Nuevo formulario</button>
+</div>
+
+<script>
+  // ============================================
+  // CONFIGURACIÓN - PON AQUÍ TU URL DE POWER AUTOMATE
+  // ============================================
+  const POWER_AUTOMATE_URL = 'TU_URL_DE_POWER_AUTOMATE_AQUI';
+  // ============================================
+
+  // Photo storage
+  let photos = [];
+  const MAX_PHOTOS = 5;
+  const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+
+  // Set today's date
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  // === CONDITIONAL LOGIC ===
+  document.querySelectorAll('input[name="material"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      const centro = document.getElementById('field_material_centro');
+      const recogida = document.getElementById('field_direccion_recogida');
+      centro.classList.remove('visible');
+      recogida.classList.remove('visible');
+
+      if (e.target.value === 'Queda guardado en el centro') {
+        centro.classList.add('visible');
+        document.getElementById('material_centro').setAttribute('required', '');
+        document.getElementById('direccion_recogida').removeAttribute('required');
+      } else if (e.target.value === 'Me lo llevo a casa') {
+        recogida.classList.add('visible');
+        document.getElementById('direccion_recogida').setAttribute('required', '');
+        document.getElementById('material_centro').removeAttribute('required');
+      } else {
+        document.getElementById('material_centro').removeAttribute('required');
+        document.getElementById('direccion_recogida').removeAttribute('required');
+      }
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('input[name="gastos"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      const importeField = document.getElementById('field_importe_gastos');
+      if (e.target.value === 'SÍ') {
+        importeField.classList.add('visible');
+        document.getElementById('importe_gastos').setAttribute('required', '');
+      } else {
+        importeField.classList.remove('visible');
+        document.getElementById('importe_gastos').removeAttribute('required');
+      }
+      updateProgress();
+    });
+  });
+
+  // === RADIO STYLING ===
+  document.querySelectorAll('.radio-option input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const group = radio.closest('.radio-group');
+      group.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+      radio.closest('.radio-option').classList.add('selected');
+      updateProgress();
+    });
+  });
+
+  // === PHOTO HANDLING ===
+  const photoUploadArea = document.getElementById('photoUploadArea');
+  const photoInput = document.getElementById('photoInput');
+  const photoPreviews = document.getElementById('photoPreviews');
+
+  photoUploadArea.addEventListener('click', () => {
+    if (photos.length < MAX_PHOTOS) photoInput.click();
+  });
+
+  photoInput.addEventListener('change', handlePhotos);
+
+  function handlePhotos(e) {
+    const files = Array.from(e.target.files);
+    files.forEach(file => {
+      if (photos.length >= MAX_PHOTOS) return;
+      if (file.size > MAX_FILE_SIZE) {
+        alert(`La foto "${file.name}" es demasiado grande (máx. 5MB)`);
+        return;
+      }
+      compressAndAddPhoto(file);
+    });
+    photoInput.value = '';
+  }
+
+  function compressAndAddPhoto(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxDim = 1280;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = h * maxDim / w; w = maxDim; }
+          else { w = w * maxDim / h; h = maxDim; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const base64 = canvas.toDataURL('image/jpeg', 0.75);
+        photos.push({ name: file.name, data: base64 });
+        renderPhotoPreviews();
+        updateProgress();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderPhotoPreviews() {
+    photoPreviews.innerHTML = '';
+    photos.forEach((photo, idx) => {
+      const div = document.createElement('div');
+      div.className = 'photo-preview';
+      div.innerHTML = `
+        <img src="${photo.data}" alt="Foto ${idx + 1}">
+        <button type="button" class="photo-remove" onclick="removePhoto(${idx})">✕</button>
+      `;
+      photoPreviews.appendChild(div);
+    });
+    photoUploadArea.style.display = photos.length >= MAX_PHOTOS ? 'none' : '';
+  }
+
+  function removePhoto(idx) {
+    photos.splice(idx, 1);
+    renderPhotoPreviews();
+    updateProgress();
+  }
+
+  // === PROGRESS ===
+  function updateProgress() {
+    const fields = [
+      () => !!document.getElementById('centro').value,
+      () => !!document.getElementById('kilometraje').value,
+      () => !!document.getElementById('fecha').value,
+      () => !!document.getElementById('nombre').value,
+      () => !!document.getElementById('unidades_degustadas').value,
+      () => !!document.getElementById('kg_vendidos').value,
+      () => !!document.getElementById('comentarios_clientes').value,
+      () => !!document.querySelector('input[name="material"]:checked'),
+      () => {
+        const mat = document.querySelector('input[name="material"]:checked');
+        if (!mat) return true; // skip if parent not answered
+        if (mat.value === 'Queda guardado en el centro') return !!document.getElementById('material_centro').value;
+        if (mat.value === 'Me lo llevo a casa') return !!document.getElementById('direccion_recogida').value;
+        return true;
+      },
+      () => !!document.querySelector('input[name="gastos"]:checked'),
+      () => {
+        const g = document.querySelector('input[name="gastos"]:checked');
+        if (!g || g.value === 'NO') return true;
+        return !!document.getElementById('importe_gastos').value;
+      },
+      () => photos.length > 0,
+    ];
+    const filled = fields.filter(f => f()).length;
+    const total = fields.length;
+    const pct = Math.round((filled / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${filled} de ${total} campos completados`;
+  }
+
+  // Listen for input changes
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  // === VALIDATION ===
+  function validateForm() {
+    let valid = true;
+    const requiredFields = document.querySelectorAll('[required]');
+
+    // Clear all errors
+    document.querySelectorAll('.field-group').forEach(g => g.classList.remove('has-error'));
+
+    requiredFields.forEach(field => {
+      const group = field.closest('.field-group');
+      if (!group) return;
+
+      // Skip hidden conditional fields
+      if (group.classList.contains('conditional') && !group.classList.contains('visible')) return;
+
+      if (field.type === 'radio') {
+        const checked = document.querySelector(`input[name="${field.name}"]:checked`);
+        if (!checked) {
+          group.classList.add('has-error');
+          valid = false;
+        }
+      } else if (!field.value.trim()) {
+        group.classList.add('has-error');
+        valid = false;
+      }
+    });
+
+    // Validate photos
+    if (photos.length === 0) {
+      document.querySelector('[data-field="fotos"]').classList.add('has-error');
+      valid = false;
+    }
+
+    // Scroll to first error
+    if (!valid) {
+      const firstError = document.querySelector('.has-error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    return valid;
+  }
+
+  // === SUBMIT ===
+  async function submitForm() {
+    if (!validateForm()) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    const materialChecked = document.querySelector('input[name="material"]:checked');
+    const gastosChecked = document.querySelector('input[name="gastos"]:checked');
+
+    const formData = {
+      centro: document.getElementById('centro').value,
+      kilometraje: parseFloat(document.getElementById('kilometraje').value),
+      fecha: document.getElementById('fecha').value,
+      nombre: document.getElementById('nombre').value,
+      unidades_degustadas: parseInt(document.getElementById('unidades_degustadas').value),
+      kg_vendidos: parseFloat(document.getElementById('kg_vendidos').value),
+      comentarios_clientes: document.getElementById('comentarios_clientes').value,
+      material: materialChecked ? materialChecked.value : '',
+      material_centro: document.getElementById('material_centro').value || '',
+      direccion_recogida: document.getElementById('direccion_recogida').value || '',
+      gastos: gastosChecked ? gastosChecked.value : '',
+      importe_gastos: parseFloat(document.getElementById('importe_gastos').value) || 0,
+      incidencias: document.getElementById('incidencias').value || '',
+      fotos: photos.map((p, i) => ({ nombre: `foto_${i + 1}.jpg`, data: p.data })),
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      if (POWER_AUTOMATE_URL === 'TU_URL_DE_POWER_AUTOMATE_AQUI') {
+        // Demo mode
+        console.log('DATOS DEL FORMULARIO:', JSON.stringify(formData, null, 2));
+        await new Promise(r => setTimeout(r, 1500));
+        showSuccess();
+      } else {
+        const response = await fetch(POWER_AUTOMATE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        if (response.ok) {
+          showSuccess();
+        } else {
+          throw new Error('Error del servidor: ' + response.status);
+        }
+      }
+    } catch (err) {
+      alert('Error al enviar: ' + err.message + '\n\nInténtalo de nuevo.');
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  }
+
+  function showSuccess() {
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  function resetForm() {
+    document.getElementById('delmonteForm').reset();
+    photos = [];
+    renderPhotoPreviews();
+    document.querySelectorAll('.field-group').forEach(g => g.classList.remove('has-error'));
+    document.querySelectorAll('.conditional').forEach(c => c.classList.remove('visible'));
+    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+    document.getElementById('fecha').valueAsDate = new Date();
+    document.getElementById('successOverlay').classList.remove('show');
+    document.getElementById('submitBtn').classList.remove('loading');
+    document.getElementById('submitBtn').disabled = false;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initial progress
+  updateProgress();
+</script>
+</body>
+</html>
